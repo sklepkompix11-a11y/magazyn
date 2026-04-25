@@ -1,0 +1,53 @@
+{
+  "receipts": [
+    {
+      "id": "354a037e-12b7-4648-9fc7-9aba08d483d3",
+      "created_at": 1777048172,
+      "source": "purchase_order",
+      "order_id": "a5e2e5f4-6add-4161-8dd5-a43efa25abc0",
+      "order_number": "TEST",
+      "items": [
+        {
+          "ean": "123123",
+          "name": "TEST",
+          "received": 1,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "ean": "TEST",
+          "name": "TEST",
+          "received": 1,
+          "before": 0,
+          "after": 1
+        }
+      ]
+    },
+    {
+      "id": "7824e2a5-1980-4b56-88bd-5e4d82c4909e",
+      "created_at": 1777048739,
+      "items": [
+        {
+          "ean": "1200130008153",
+          "name": "JBL XTREME 5",
+          "received": 5,
+          "before": 0,
+          "after": 5
+        }
+      ]
+    },
+    {
+      "id": "6f4008c1-618c-4770-b4be-0f83a42075cb",
+      "created_at": 1777117709,
+      "items": [
+        {
+          "ean": "12312312",
+          "name": "qweqwe",
+          "received": 123,
+          "before": 0,
+          "after": 123
+        }
+      ]
+    }
+  ]
+}

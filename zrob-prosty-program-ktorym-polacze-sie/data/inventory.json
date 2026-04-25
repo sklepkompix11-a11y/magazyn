@@ -1,0 +1,141 @@
+{
+  "items": {
+    "18506665997": {
+      "total_stock": 8,
+      "last_allegro_stock": 8,
+      "name": "Odkurzacz ręczny Xiaomi Dust Mite Vacuum Cleaner 2 biały",
+      "status": "ACTIVE",
+      "allegro_stock": 8,
+      "updated_at": 1777061429
+    },
+    "18504045289": {
+      "total_stock": 6,
+      "last_allegro_stock": 6,
+      "name": "Dzbanek filtrujący Dafi Start 4 l Biały",
+      "status": "ACTIVE",
+      "allegro_stock": 6,
+      "updated_at": 1777049291
+    },
+    "18504039480": {
+      "total_stock": 10,
+      "last_allegro_stock": 10,
+      "name": "Dafi Dzbanek filtrujący do wody Start Unimax 4L Szary / Stalowy",
+      "status": "ACTIVE",
+      "allegro_stock": 10,
+      "updated_at": 1777029607
+    },
+    "18504025436": {
+      "total_stock": 2,
+      "last_allegro_stock": 2,
+      "name": "Dzbanek filtrujący Dafi Start 4 l srebrny/szary + 3 filtry STANDARD",
+      "status": "ACTIVE",
+      "allegro_stock": 2,
+      "updated_at": 1777029607
+    },
+    "18502633095": {
+      "total_stock": 1,
+      "last_allegro_stock": 1,
+      "name": "Wkład filtrujący do dzbanka Dafi Unimax PerfectLine 9 szt.",
+      "status": "ACTIVE",
+      "allegro_stock": 1,
+      "updated_at": 1777029607
+    },
+    "18502482586": {
+      "total_stock": 1,
+      "last_allegro_stock": 1,
+      "name": "Wkład filtrujący Dafi Unimax Mg+ 6 szt. redukujący chlor i metale ciężkie",
+      "status": "ACTIVE",
+      "allegro_stock": 1,
+      "updated_at": 1777116636
+    },
+    "18502458283": {
+      "total_stock": 4,
+      "last_allegro_stock": 4,
+      "name": "Zestaw 6 filtrów do dzbanka filtrującego Dafi wkład Unimax",
+      "status": "ACTIVE",
+      "allegro_stock": 4,
+      "updated_at": 1777118971
+    },
+    "18502378659": {
+      "total_stock": 4,
+      "last_allegro_stock": 4,
+      "name": "Dzbanek filtrujący Dafi Start 4 l biały 3 wkłady STANDART Unimax",
+      "status": "ACTIVE",
+      "allegro_stock": 4,
+      "updated_at": 1777049292
+    },
+    "18480114494": {
+      "total_stock": 1,
+      "last_allegro_stock": 1,
+      "name": "Szlifierka kątowa niteo 1200 w z regulacja obrotów",
+      "status": "ACTIVE",
+      "allegro_stock": 1,
+      "updated_at": 1777029607
+    },
+    "18428040320": {
+      "total_stock": 10,
+      "last_allegro_stock": 10,
+      "name": "Ekspres kapsułkowy Delta Q MILKQOOL mini 20 bar czarny",
+      "status": "ACTIVE",
+      "allegro_stock": 10,
+      "updated_at": 1777029607
+    },
+    "18384401648": {
+      "total_stock": 3,
+      "last_allegro_stock": 3,
+      "name": "Lokówko-suszarka Zelmer ZHL1400 Black Velvet 1400W czarno-złota",
+      "status": "ACTIVE",
+      "allegro_stock": 3,
+      "updated_at": 1777069409
+    },
+    "18326201060": {
+      "total_stock": 1,
+      "last_allegro_stock": 1,
+      "name": "Zestaw garnków Tefal Ingenio Cook Eat 8 el. stal nierdzewna non-stick",
+      "status": "ACTIVE",
+      "allegro_stock": 1,
+      "updated_at": 1777029607
+    },
+    "18272777717": {
+      "total_stock": 5,
+      "last_allegro_stock": 5,
+      "name": "Somat Excellence 3w1 Kapsułki do zmywarki LEMON 70 szt.",
+      "status": "ACTIVE",
+      "allegro_stock": 5,
+      "updated_at": 1777029607
+    },
+    "18198862027": {
+      "total_stock": 2,
+      "last_allegro_stock": 2,
+      "name": "Blender ręczny Zelmer ZHB4555S 800 W rozdrabniacz do miksowania ubijania",
+      "status": "ACTIVE",
+      "allegro_stock": 2,
+      "updated_at": 1777029607
+    },
+    "18081847280": {
+      "total_stock": 12,
+      "last_allegro_stock": 12,
+      "name": "Ekspres do kawy kapsułkowy Delta Q Mini Qool 1200W srebrno-szary",
+      "status": "ACTIVE",
+      "allegro_stock": 12,
+      "updated_at": 1777029607
+    },
+    "18512540100": {
+      "allegro_stock": 1,
+      "last_allegro_stock": 1,
+      "updated_at": 1777049292,
+      "total_stock": 1
+    },
+    "18533079326": {
+      "last_allegro_stock": 8,
+      "allegro_stock": 8,
+      "total_stock": 8
+    },
+    "18533081509": {
+      "last_allegro_stock": 8,
+      "allegro_stock": 8,
+      "total_stock": 8,
+      "updated_at": 1777117802
+    }
+  }
+}

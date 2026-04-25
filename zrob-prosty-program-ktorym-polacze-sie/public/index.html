@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magazyn i Allegro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <section id="loginView" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div>
+        <h1 id="loginTitle">Logowanie</h1>
+        <p id="loginHint" class="hint">Zaloguj się do programu magazynowego.</p>
+      </div>
+      <label>
+        Login
+        <input id="loginUsername" autocomplete="username" value="admin">
+      </label>
+      <label>
+        Hasło
+        <input id="loginPassword" type="password" autocomplete="current-password">
+      </label>
+      <label id="loginConfirmWrap" class="hidden">
+        Powtórz hasło
+        <input id="loginPasswordConfirm" type="password" autocomplete="new-password">
+      </label>
+      <button id="loginSubmit" type="submit">Zaloguj</button>
+      <p id="loginMessage" class="login-message"></p>
+    </form>
+  </section>
+
+  <main id="appView" class="app hidden">
+    <section class="topbar">
+      <div>
+        <h1>Magazyn i Allegro</h1>
+        <p>Magazyn obsługujesz po EAN, Allegro obsługujesz osobno po ofertach.</p>
+      </div>
+      <div class="topbar-actions">
+        <div id="userBadge" class="badge ok">program</div>
+        <button id="appLogout" class="secondary">Wyloguj</button>
+        <div id="authBadge" class="badge">sprawdzam</div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Główne widoki">
+      <button class="tab active" data-tab="connection">Połączenie</button>
+      <button class="tab" data-tab="warehouse">Magazyn</button>
+      <button class="tab" data-tab="orders">Zamówienia</button>
+      <button class="tab" data-tab="allegro">Allegro</button>
+    </nav>
+
+    <section id="connection" class="tab-view active">
+      <section class="panel settings">
+        <div class="panel-head">
+          <div>
+            <h2>Połączenie z Allegro</h2>
+            <p class="hint">Ta część dotyczy tylko zakładki Allegro. Magazyn działa lokalnie bez logowania.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <label>
+            Client ID
+            <input id="clientId" autocomplete="off" placeholder="wklej Client ID">
+          </label>
+          <label>
+            Client Secret
+            <input id="clientSecret" autocomplete="off" type="password" placeholder="wklej albo zostaw bez zmian">
+          </label>
+          <label>
+            Środowisko
+            <select id="environment">
+              <option value="production">Allegro produkcja</option>
+              <option value="sandbox">Allegro sandbox</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="saveConfig">Zapisz ustawienia</button>
+          <button id="startAuth">Zaloguj przez Allegro</button>
+          <button id="logout" class="secondary">Wyczyść token</button>
+        </div>
+        <div id="authBox" class="auth-box hidden"></div>
+      </section>
+
+      <section class="panel danger-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Tryb testowy</h2>
+            <p class="hint">Czyść dane testowe bez usuwania konta administratora i ustawień aplikacji Allegro.</p>
+          </div>
+        </div>
+        <div class="cleanup-grid">
+          <label class="check-row">
+            <input id="clearWarehouseData" type="checkbox">
+            Magazyn, przyjęcia i historia ruchów
+          </label>
+          <label class="check-row">
+            <input id="clearOrdersData" type="checkbox">
+            Zamówienia online
+          </label>
+          <label class="check-row">
+            <input id="clearAllegroCacheData" type="checkbox">
+            Cache stanów Allegro
+          </label>
+          <label class="check-row">
+            <input id="clearAllegroTokenData" type="checkbox">
+            Token Allegro
+          </label>
+        </div>
+        <div class="cleanup-confirm">
+          <label>
+            Potwierdzenie
+            <input id="clearDataConfirm" autocomplete="off" placeholder="wpisz WYCZYSC">
+          </label>
+          <button id="clearTestData" class="danger-button">Wyczyść wybrane dane</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="warehouse" class="tab-view">
+      <section id="receiptPage" class="subpage hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Przyjęcie towaru</h2>
+            <p class="hint">Skanuj lub wpisuj EAN i ilość. Pozycje trafią do magazynu dopiero po zaakceptowaniu przyjęcia.</p>
+          </div>
+          <div id="receiptBadge" class="badge">0 pozycji</div>
+        </div>
+        <div class="receiving-grid">
+          <label>
+            EAN
+            <input id="receiptEan" autocomplete="off" placeholder="zeskanuj lub wpisz EAN">
+          </label>
+          <label>
+            Ilość
+            <input id="receiptQuantity" type="number" min="1" step="1" value="1">
+          </label>
+          <label>
+            Nazwa dla nowego EAN
+            <input id="receiptName" autocomplete="off" placeholder="wymagana tylko przy nowym produkcie">
+          </label>
+          <button id="addReceiptItem">Dodaj</button>
+        </div>
+        <div class="actions">
+          <button id="commitReceipt">Zaakceptuj przyjęcie</button>
+          <button id="clearReceipt" class="secondary">Wyczyść</button>
+          <button id="closeReceiptPage" class="secondary">Wróć do magazynu</button>
+        </div>
+        <div class="receipt-table-wrap">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>EAN</th>
+                <th>Nazwa</th>
+                <th>Ilość</th>
+                <th>Akcje</th>
+              </tr>
+            </thead>
+            <tbody id="receiptBody">
+              <tr><td colspan="4" class="empty">Bufor przyjęcia jest pusty.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="productPage" class="subpage hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Kartoteka produktu</h2>
+            <p class="hint">Dane produktu po EAN, stan magazynu, powiązanie z Allegro i historia ruchów.</p>
+          </div>
+          <button id="closeProductPage" class="secondary">Wróć do magazynu</button>
+        </div>
+
+        <section class="summary-grid product-summary">
+          <div class="stat">
+            <span>EAN</span>
+            <strong id="productEan">-</strong>
+          </div>
+          <div class="stat">
+            <span>Magazyn</span>
+            <strong id="productWarehouseStock">0</strong>
+          </div>
+          <div class="stat">
+            <span>Na Allegro</span>
+            <strong id="productAllegroStock">-</strong>
+          </div>
+          <div class="stat">
+            <span>Wolne</span>
+            <strong id="productFreeStock">-</strong>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="productName">Produkt</h2>
+              <p class="hint">Allegro dobiera produkt z magazynu po EAN. ID oferty możesz zostawić jako awaryjne ręczne powiązanie.</p>
+            </div>
+          </div>
+          <div class="link-grid product-actions-grid">
+            <label>
+              ID oferty Allegro
+              <input id="productAllegroOfferId" autocomplete="off" placeholder="np. 12345678901">
+            </label>
+            <button id="saveProductAllegroLink">Zapisz powiązanie</button>
+            <label>
+              Wydaj z magazynu
+              <input id="productIssueQuantity" type="number" min="1" step="1" value="1">
+            </label>
+            <button id="issueProductStock" class="secondary">Wydaj</button>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Typ</th>
+                <th>EAN</th>
+                <th>Nazwa</th>
+                <th>Ilość</th>
+                <th>Przed</th>
+                <th>Po</th>
+              </tr>
+            </thead>
+            <tbody id="productMovementsBody">
+              <tr><td colspan="7" class="empty">Brak ruchów magazynowych.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section id="warehouseMain">
+        <section class="panel toolbar">
+          <div class="panel-head">
+            <div>
+              <h2>Magazyn</h2>
+              <p class="hint">Ta lista nie zmienia Allegro. To Twój faktyczny stan towaru.</p>
+            </div>
+          </div>
+          <div class="filters">
+            <input id="warehouseQuickScan" placeholder="skanuj EAN i Enter">
+            <input id="warehousePhrase" placeholder="szukaj po EAN lub nazwie">
+            <button id="openReceiptPage">Przyjmij towar</button>
+            <button id="loadWarehouse">Odśwież magazyn</button>
+            <button id="exportWarehouseCsv" class="secondary">Eksport CSV</button>
+            <label class="file-button">
+              Import CSV
+              <input id="warehouseCsvFile" type="file" accept=".csv,text/csv">
+            </label>
+          </div>
+          <p class="hint">CSV magazynu: <code>ean,name,quantity</code>.</p>
+        </section>
+
+        <section class="summary-grid">
+          <div class="stat">
+            <span>Produkty</span>
+            <strong id="warehouseItems">0</strong>
+          </div>
+          <div class="stat">
+            <span>Łącznie sztuk</span>
+            <strong id="warehouseUnits">0</strong>
+          </div>
+          <div class="stat">
+            <span>Braki</span>
+            <strong id="warehouseEmpty">0</strong>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>EAN</th>
+                <th>Nazwa</th>
+                <th>Ilość</th>
+                <th>Akcje</th>
+              </tr>
+            </thead>
+            <tbody id="warehouseBody">
+              <tr><td colspan="4" class="empty">Dodaj produkt albo odśwież magazyn.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Typ</th>
+                <th>EAN</th>
+                <th>Nazwa</th>
+                <th>Ilość</th>
+                <th>Przed</th>
+                <th>Po</th>
+              </tr>
+            </thead>
+            <tbody id="warehouseMovementsBody">
+              <tr><td colspan="7" class="empty">Brak ruchów magazynowych.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </section>
+
+    <section id="orders" class="tab-view">
+      <section id="orderDetailPage" class="subpage hidden">
+        <div class="panel-head">
+          <div>
+            <h2 id="orderDetailTitle">Zamówienie</h2>
+            <p id="orderDetailHint" class="hint">Kontrola dostawy i przyjęcie brakujących sztuk do magazynu.</p>
+          </div>
+          <button id="closeOrderDetail" class="secondary">Wróć do zamówień</button>
+        </div>
+
+        <section class="summary-grid order-summary">
+          <div class="stat">
+            <span>Status</span>
+            <strong id="orderDetailStatus">-</strong>
+          </div>
+          <div class="stat">
+            <span>Zamówiono</span>
+            <strong id="orderDetailOrdered">0</strong>
+          </div>
+          <div class="stat">
+            <span>Przyszło</span>
+            <strong id="orderDetailReceived">0</strong>
+          </div>
+          <div class="stat">
+            <span>Brakuje</span>
+            <strong id="orderDetailMissing">0</strong>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>EAN</th>
+                <th>Nazwa</th>
+                <th>Zamówiono</th>
+                <th>Przyszło</th>
+                <th>Brakuje</th>
+                <th>Przyjmij teraz</th>
+              </tr>
+            </thead>
+            <tbody id="orderDetailBody">
+              <tr><td colspan="6" class="empty">Brak pozycji.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="actions">
+          <button id="receiveOrderItems">Przyjmij zaznaczone do magazynu</button>
+        </div>
+      </section>
+
+      <section id="ordersMain">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Nowe zamówienie online</h2>
+              <p class="hint">Dodaj numer zamówienia, sklep, wartość i pozycje. Przy odbiorze program dopisze sztuki do magazynu.</p>
+            </div>
+          </div>
+          <div class="order-form-grid">
+            <label>
+              Nr zamówienia
+              <input id="orderNumber" autocomplete="off" placeholder="np. FV/123 albo numer ze sklepu">
+            </label>
+            <label>
+              Sklep / dostawca
+              <input id="orderSupplier" autocomplete="off" placeholder="np. hurtownia, marketplace">
+            </label>
+            <label>
+              Wartość
+              <input id="orderValue" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+            <label>
+              Planowana dostawa
+              <input id="orderExpectedAt" type="date">
+            </label>
+          </div>
+          <label class="order-notes">
+            Notatka
+            <input id="orderNotes" autocomplete="off" placeholder="np. płatność, paczkomat, uwagi">
+          </label>
+
+          <div class="receiving-grid order-line-grid">
+            <label>
+              EAN
+              <input id="orderItemEan" autocomplete="off" placeholder="zeskanuj lub wpisz EAN">
+            </label>
+            <label>
+              Nazwa
+              <input id="orderItemName" autocomplete="off" placeholder="nazwa produktu">
+            </label>
+            <label>
+              Ilość
+              <input id="orderItemQuantity" type="number" min="1" step="1" value="1">
+            </label>
+            <label>
+              Cena/szt.
+              <input id="orderItemPrice" type="number" min="0" step="0.01" value="0">
+            </label>
+            <button id="addOrderItem">Dodaj pozycję</button>
+          </div>
+          <div class="receipt-table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>EAN</th>
+                  <th>Nazwa</th>
+                  <th>Ilość</th>
+                  <th>Cena/szt.</th>
+                  <th>Akcje</th>
+                </tr>
+              </thead>
+              <tbody id="orderDraftBody">
+                <tr><td colspan="5" class="empty">Dodaj pozycje zamówienia.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button id="saveOrder">Zapisz zamówienie</button>
+            <button id="clearOrderDraft" class="secondary">Wyczyść formularz</button>
+          </div>
+        </section>
+
+        <section class="panel toolbar">
+          <div class="panel-head">
+            <div>
+              <h2>Zamówienia</h2>
+              <p class="hint">Pilnujesz co zamówione, co już przyszło i co jeszcze brakuje.</p>
+            </div>
+          </div>
+          <div class="filters">
+            <input id="ordersPhrase" placeholder="szukaj po numerze, sklepie, EAN lub nazwie">
+            <select id="ordersStatus">
+              <option value="">wszystkie</option>
+              <option value="Oczekuje">oczekuje</option>
+              <option value="Częściowo przyjęte">częściowo przyjęte</option>
+              <option value="Przyjęte">przyjęte</option>
+            </select>
+            <button id="loadOrders">Odśwież zamówienia</button>
+          </div>
+        </section>
+
+        <section class="summary-grid">
+          <div class="stat">
+            <span>Otwarte</span>
+            <strong id="ordersOpen">0</strong>
+          </div>
+          <div class="stat">
+            <span>Brakujące sztuki</span>
+            <strong id="ordersMissing">0</strong>
+          </div>
+          <div class="stat">
+            <span>Wartość otwarta</span>
+            <strong id="ordersOpenValue">0</strong>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Numer</th>
+                <th>Sklep</th>
+                <th>Status</th>
+                <th>Zamówiono</th>
+                <th>Przyszło</th>
+                <th>Brakuje</th>
+                <th>Wartość</th>
+                <th>Akcje</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="8" class="empty">Brak zamówień.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </section>
+
+    <section id="allegro" class="tab-view">
+      <section class="panel toolbar">
+        <div class="panel-head">
+          <div>
+            <h2>Allegro</h2>
+            <p class="hint">Tutaj importujesz aukcje i zmieniasz liczbę sztuk widoczną na Allegro.</p>
+          </div>
+          <div id="monitorBadge" class="badge">auto: wyłączone</div>
+        </div>
+        <div class="filters">
+          <input id="allegroPhrase" placeholder="szukaj po tytule">
+          <select id="allegroStatus">
+            <option value="ACTIVE">aktywne</option>
+            <option value="INACTIVE">nieaktywne</option>
+            <option value="ENDED">zakończone</option>
+            <option value="">wszystkie</option>
+          </select>
+          <button id="loadAllegro">Importuj aukcje</button>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>ID oferty</th>
+              <th>Nazwa</th>
+              <th>Status</th>
+              <th>Na Allegro</th>
+              <th>Magazyn</th>
+              <th>Wolne</th>
+              <th>Nowy stan</th>
+              <th>Zapisz</th>
+            </tr>
+          </thead>
+          <tbody id="allegroBody">
+            <tr><td colspan="8" class="empty">Kliknij „Importuj aukcje”.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel toolbar">
+        <div class="panel-head">
+          <div>
+            <h2>Zamówienia Allegro</h2>
+            <p class="hint">Pobieranie zamówień sprzedażowych i kontrola, czy pozycje mają pokrycie w magazynie.</p>
+          </div>
+          <div id="allegroOrdersBadge" class="badge">0 zamówień</div>
+        </div>
+        <div class="filters">
+          <select id="allegroOrderFulfillment">
+            <option value="">wszystkie statusy</option>
+            <option value="NEW">nowe</option>
+            <option value="PROCESSING">w realizacji</option>
+            <option value="READY_FOR_SHIPMENT">gotowe do wysyłki</option>
+            <option value="SENT">wysłane</option>
+            <option value="CANCELLED">anulowane</option>
+          </select>
+          <button id="loadAllegroOrders">Pobierz zamówienia</button>
+          <button id="checkDeliveryServices" class="secondary">Sprawdź usługi dostawy</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Ustawienia etykiet</h2>
+            <p class="hint">Dane nadawcy i domyślna paczka używane przy generowaniu jednej etykiety dla zamówienia.</p>
+          </div>
+        </div>
+        <div class="shipping-grid">
+          <label>Nadawca<input id="shipSenderName" autocomplete="off" placeholder="Imię i nazwisko"></label>
+          <label>Firma<input id="shipSenderCompany" autocomplete="off" placeholder="opcjonalnie"></label>
+          <label>Ulica<input id="shipSenderStreet" autocomplete="off"></label>
+          <label>Kod<input id="shipSenderPostalCode" autocomplete="off"></label>
+          <label>Miasto<input id="shipSenderCity" autocomplete="off"></label>
+          <label>Kraj<input id="shipSenderCountry" autocomplete="off" value="PL"></label>
+          <label>Email<input id="shipSenderEmail" autocomplete="off"></label>
+          <label>Telefon<input id="shipSenderPhone" autocomplete="off"></label>
+          <label>Punkt nadania<input id="shipSenderPoint" autocomplete="off" placeholder="opcjonalnie"></label>
+          <label>Usługa dostawy
+            <select id="shipDeliveryService">
+              <option value="">Automatycznie z zamówienia</option>
+            </select>
+          </label>
+          <label>Profil paczki
+            <select id="shipCarrierMode">
+              <option value="AUTO">Auto po przewoźniku</option>
+              <option value="INPOST_LOCKER">InPost gabaryt A/B/C</option>
+              <option value="COURIER_DIMENSIONS">Kurier wymiary cm</option>
+            </select>
+          </label>
+          <label>Gabaryt InPost
+            <select id="shipLockerSize">
+              <option value="A">A: 64 x 38 x 8 cm</option>
+              <option value="B">B: 64 x 38 x 19 cm</option>
+              <option value="C">C: 64 x 38 x 41 cm</option>
+            </select>
+          </label>
+          <label class="check-row">Nadanie InPost w punkcie<input id="shipSendingAtPoint" type="checkbox" checked></label>
+          <label>Dł. cm<input id="shipPackageLength" type="number" min="1" step="1" value="20"></label>
+          <label>Szer. cm<input id="shipPackageWidth" type="number" min="1" step="1" value="15"></label>
+          <label>Wys. cm<input id="shipPackageHeight" type="number" min="1" step="1" value="10"></label>
+          <label>Waga kg<input id="shipPackageWeight" type="number" min="0.01" step="0.01" value="1"></label>
+          <label>Format
+            <select id="shipPageSize">
+              <option value="A6">A6</option>
+              <option value="A4">A4</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="saveShippingSettings">Zapisz ustawienia etykiet</button>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Zamówienie</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th>Pozycje</th>
+              <th>Wartość</th>
+              <th>Magazyn</th>
+              <th>Paczka</th>
+              <th>Etykieta</th>
+            </tr>
+          </thead>
+          <tbody id="allegroOrdersBody">
+            <tr><td colspan="8" class="empty">Kliknij „Pobierz zamówienia”.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>Log</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

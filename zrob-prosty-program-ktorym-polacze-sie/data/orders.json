@@ -1,0 +1,33 @@
+{
+  "orders": [
+    {
+      "id": "a5e2e5f4-6add-4161-8dd5-a43efa25abc0",
+      "order_number": "TEST",
+      "supplier": "TEST",
+      "currency": "PLN",
+      "total_value": 10.0,
+      "expected_at": "1000-10-10",
+      "notes": "TEST",
+      "created_at": 1777048160,
+      "updated_at": 1777048172,
+      "items": [
+        {
+          "id": "f58d104a-b94e-4d91-8d92-40119c00403f",
+          "ean": "123123",
+          "name": "TEST",
+          "ordered_quantity": 1,
+          "received_quantity": 1,
+          "unit_price": 0
+        },
+        {
+          "id": "ebc61eeb-cd22-4370-8235-23497883cf1b",
+          "ean": "TEST",
+          "name": "TEST",
+          "ordered_quantity": 1,
+          "received_quantity": 1,
+          "unit_price": 100.0
+        }
+      ]
+    }
+  ]
+}

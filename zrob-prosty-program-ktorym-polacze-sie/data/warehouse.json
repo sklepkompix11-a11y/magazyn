@@ -1,0 +1,26 @@
+{
+  "items": {
+    "123123": {
+      "name": "TEST",
+      "quantity": 1,
+      "updated_at": 1777048179
+    },
+    "TEST": {
+      "name": "TEST",
+      "quantity": 1,
+      "updated_at": 1777048178
+    },
+    "1200130008153": {
+      "name": "JBL XTREME 5",
+      "quantity": 5,
+      "updated_at": 1777050470,
+      "allegro_offer_id": "18512540100",
+      "allegro_stock": 1
+    },
+    "12312312": {
+      "name": "qweqwe",
+      "quantity": 123,
+      "updated_at": 1777117709
+    }
+  }
+}
